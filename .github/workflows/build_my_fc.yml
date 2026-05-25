@@ -1,0 +1,39 @@
+name: Build MY_FC_H743
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          submodules: recursive
+
+      - name: Install toolchain and Python packages
+        run: |
+          set -e
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --progress-bar off empy==3.3.4
+
+      - name: Build MY_FC_H743 firmware
+        run: |
+          set -e
+          ./waf configure --board MY_FC_H743
+          ./waf copter
+
+      - name: Upload MY_FC_H743 firmware artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: my-fc-h743-firmware
+          path: |
+            build/MY_FC_H743/bin/arducopter.apj
+            build/MY_FC_H743/bin/arducopter_with_bl.hex
+          if-no-files-found: error
