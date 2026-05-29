@@ -1,0 +1,87 @@
+# Default parameters for DIFC H743 flight controller
+
+# =====================================================================
+# Serial Protocols
+# =====================================================================
+# SERIAL1 - GPS
+SERIAL1_PROTOCOL 5
+SERIAL1_BAUD 115200
+
+# SERIAL2 - MAVLink2 (Telemetry)
+SERIAL2_PROTOCOL 2
+SERIAL2_BAUD 57600
+
+# SERIAL3 - ESC Telemetry
+SERIAL3_PROTOCOL 4
+
+# SERIAL4 - DisplayPort / MSP
+SERIAL4_PROTOCOL 10
+
+# SERIAL5 - RC Input (SBUS/CRSF/ELRS/FPort)
+SERIAL5_PROTOCOL 23
+SERIAL5_OPTIONS 4
+
+# SERIAL6 - User UART (MAVLink2)
+SERIAL6_PROTOCOL 2
+
+# SERIAL7 - User UART (MAVLink2)
+SERIAL7_PROTOCOL 2
+
+# SERIAL8 - User UART (MAVLink2)
+SERIAL8_PROTOCOL 2
+
+# =====================================================================
+# RC Input
+# =====================================================================
+# RSSI Configuration
+RSSI_TYPE 1
+RSSI_ANA_PIN 8
+
+# =====================================================================
+# Battery Monitor
+# =====================================================================
+BATT_MONITOR 4
+BATT_VOLT_PIN 10
+BATT_CURR_PIN 11
+BATT_VOLT_MULT 16.0
+BATT_AMP_PERVLT 83.3
+BATT_CAPACITY 0
+
+# =====================================================================
+# Relay/GPIO
+# =====================================================================
+# Camera switch (GPIO81)
+RELAY1_PIN 81
+RELAY1_DEFAULT 1
+
+# VTX power control (GPIO82)
+RELAY2_PIN 82
+RELAY2_DEFAULT 1
+
+# =====================================================================
+# Motor/Servo Outputs
+# =====================================================================
+# Motor output functions (X-frame)
+MOT1_FUNCTION 33
+MOT2_FUNCTION 34
+MOT3_FUNCTION 35
+MOT4_FUNCTION 36
+MOT5_FUNCTION 37
+MOT6_FUNCTION 38
+MOT7_FUNCTION 39
+MOT8_FUNCTION 40
+
+# =====================================================================
+# INS / Gyro Configuration
+# =====================================================================
+# High sample rate for ICM42688
+INS_GYRO_FILTER 0
+INS_ACCEL_FILTER 0
+
+# Use ICM42688 with fast sampling
+# HAL_DEFAULT_INS_FAST_SAMPLE 3 (set in hwdef.dat)
+
+# =====================================================================
+# Notification (LEDs)
+# =====================================================================
+NTF_LED_TYPES 455
